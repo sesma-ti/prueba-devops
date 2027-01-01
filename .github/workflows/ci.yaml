@@ -21,3 +21,24 @@ jobs:
       - name: Logs en caso de error
         if: failure()
         run: docker compose logs
+        
+  release:
+    needs: verificar
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "lts/*"
+
+      - run: npx semantic-release@26
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
