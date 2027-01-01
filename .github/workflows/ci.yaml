@@ -1,0 +1,23 @@
+name: CI
+on: push
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    env:
+      DB_PASSWORD: test-ci
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Lint
+        run: pipx run ruff check .
+
+      - name: Construir y levantar
+        run: docker compose up -d --build --wait
+
+      - name: Probar que responda
+        run: curl --fail --retry 5 --retry-delay 2 --retry-all-errors http://localhost:8080
+
+      - name: Logs en caso de error
+        if: failure()
+        run: docker compose logs
