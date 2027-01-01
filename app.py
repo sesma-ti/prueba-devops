@@ -21,4 +21,8 @@ def index():
         version = conn.execute("SELECT version()").fetchone()[0]
     return f"Conectado a: {version}"
 
+@app.get("/health")
+def health():
+    return "ok"
+
 app.run(host="0.0.0.0", port=5000)
