@@ -26,7 +26,7 @@ def health():
     return "ok"
 
 @app.get("/user")
-def health():
+def users():
     return "get all users"
 
 app.run(host="0.0.0.0", port=5000)
